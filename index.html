@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Codex 기반 나만의 AX 업무 환경 만들기 교육 운영 안내">
   <title>Codex 기반 나만의 AX 업무 환경 만들기 | 솔트룩스 교육 운영 안내</title>
+
   <style>
     @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 
@@ -237,17 +238,14 @@
       font-size: 14px;
     }
 
-    .resource-status {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 18px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
+    .resource-download {
+      margin-top: auto;
       background: #fff;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
+      color: var(--accent);
     }
+
+    .resource-download:hover,
+    .resource-download:focus-visible { background: var(--soft); }
 
     .resource-help {
       margin: 18px 0 0;
@@ -567,14 +565,15 @@
       font-size: 14px;
     }
 
-    .survey-link { white-space: nowrap; }
-
-    .link-pending {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--muted);
-      cursor: default;
+    .survey-link {
+      white-space: nowrap;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
+
+    .survey-link:hover,
+    .survey-link:focus-visible { background: var(--dark); }
 
     footer {
       display: flex;
@@ -721,6 +720,7 @@
     }
   </style>
 </head>
+
 <body>
   <header class="brandbar">
     <div class="brand-logo" aria-label="솔트룩스">
@@ -756,14 +756,25 @@
       <div class="heading">
         <p class="kicker">CLASS RESOURCES</p>
         <h2>교육자료</h2>
-        <p>강의와 실습에 사용할 자료는 추후 이곳에서 안내해 드립니다.</p>
+        <p>강의 교안과 실습에 사용할 파일을 다운로드해 주세요.</p>
       </div>
-      <article class="card soft resource-card">
-        <span class="resource-label">교육자료</span>
-        <h3>강사님 교육자료</h3>
-        <p>강의자료와 실습파일은 준비되는 대로 연결할 예정입니다.</p>
-        <span class="resource-status">교육자료 안내 예정 · 추후 연결</span>
-      </article>
+
+      <div class="grid">
+        <article class="card soft resource-card">
+          <span class="resource-label">PDF</span>
+          <h3>강의자료</h3>
+          <p>강의 내용과 실습 절차를 담은 교안입니다.</p>
+          <a class="button resource-download" href="./codex-ax-handout.pdf" download>강의자료 다운로드</a>
+        </article>
+
+        <article class="card soft resource-card">
+          <span class="resource-label">ZIP</span>
+          <h3>실습자료</h3>
+          <p>다운로드 후 압축을 풀어 실습에 사용해 주세요.</p>
+          <a class="button resource-download" href="./codex-ax-practice.zip" download>실습자료 다운로드</a>
+        </article>
+      </div>
+
       <p class="resource-help">
         자료 안내에 관해 궁금한 점은
         <a href="mailto:edu@saltlux.com">edu@saltlux.com</a>으로 문의해 주세요.
@@ -775,6 +786,7 @@
         <p class="kicker">01 · OVERVIEW</p>
         <h2>교육개요</h2>
       </div>
+
       <dl class="overview">
         <div>
           <dt>교육 일정</dt>
@@ -805,12 +817,14 @@
         <h2>교육 전 준비사항</h2>
         <p>실습에 앞서 아래 항목을 확인해 주세요.</p>
       </div>
+
       <div class="grid">
         <article class="card prep-card">
           <span class="prep-number">01</span>
           <h3>개인 노트북과 충전기</h3>
           <p>실습은 개인 노트북으로 진행합니다. 충전기도 함께 지참해 주세요.</p>
         </article>
+
         <article class="card soft prep-card">
           <span class="prep-number">02</span>
           <h3>ChatGPT 유료 플랜</h3>
@@ -822,10 +836,12 @@
           </ul>
         </article>
       </div>
+
       <div class="prep-note">
         <strong>실습 계정은 별도로 제공되지 않습니다.</strong>
         <p>개인 ChatGPT 유료 플랜을 미리 준비해 주세요. 구독료는 교육비에 포함되지 않습니다.</p>
       </div>
+
       <p class="fine">※ 코딩 경험은 필요하지 않습니다. AI 챗봇을 업무에 기본적으로 사용해 본 비개발 실무자를 위한 교육입니다.</p>
     </section>
 
@@ -907,6 +923,7 @@
           <p class="part-result">결과물 · 새 자료로 검증한 주간보고 Skill</p>
         </div>
       </details>
+
       <p class="fine">※ 세부 진행 순서와 휴식 시간은 현장 운영 상황에 따라 조정될 수 있습니다.</p>
     </section>
 
@@ -916,6 +933,7 @@
         <h2>교육장 이용 안내</h2>
         <p>수업 중 도움이 필요하시면 현장 운영매니저에게 말씀해 주세요.</p>
       </div>
+
       <div class="facility-grid">
         <article class="facility">
           <h3><span class="facility-icon" aria-hidden="true">📶</span>Wi-Fi 연결</h3>
@@ -960,6 +978,7 @@
         <p class="kicker">05 · LOCATION</p>
         <h2>솔트룩스 교육장에서 만나요</h2>
       </div>
+
       <div class="venue-split">
         <div class="venue-main">
           <div class="floor-number">9F</div>
@@ -972,6 +991,7 @@
             rel="noopener noreferrer"
           >네이버 지도에서 위치 보기 ↗</a>
         </div>
+
         <aside class="venue-parking">
           <h3>대중교통 이용을 권장합니다</h3>
           <p>별도의 주차비는 지원되지 않습니다.</p>
@@ -989,7 +1009,12 @@
         <h2>교육 만족도 조사</h2>
         <p>더 나은 교육을 위해 소중한 의견을 남겨 주세요.</p>
       </div>
-      <span class="button survey-link link-pending" role="status">만족도 조사 링크 안내 예정</span>
+      <a
+        class="button survey-link"
+        href="https://docs.google.com/forms/d/e/1FAIpQLScrsniArQBgvkF-IRsISDJLl1_yR_ULjlmWxrdUUUJcP0VLBg/viewform?usp=dialog"
+        target="_blank"
+        rel="noopener noreferrer"
+      >만족도 조사 참여하기</a>
     </section>
 
     <footer id="contact">
