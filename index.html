@@ -1,917 +1,1010 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Codex 기반 나만의 AX 업무 환경 만들기 교육 운영 안내">
-<title>Codex 기반 나만의 AX 업무 환경 만들기 | 솔트룩스 교육 운영 안내</title>
-<style>
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-
-:root {
-  --ink: #321D2C;
-  --muted: #6D5865;
-  --accent: #A82460;
-  --lime: #F5B7D2;
-  --soft: #FFF4F8;
-  --line: #EAD9E2;
-  --dark: #681D42;
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
-
-body {
-  margin: 0;
-  background: #FFFFFF;
-  color: var(--ink);
-  font: 400 15px/1.7 Pretendard, 'Malgun Gothic', sans-serif;
-  word-break: keep-all;
-}
-
-a { color: inherit; }
-
-a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.page, .brandbar {
-  width: min(1040px, calc(100% - 64px));
-  margin: auto;
-}
-
-.brandbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 0;
-  border-bottom: 1px solid #F2E7EC;
-}
-
-.brand-logo {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1.3px;
-  line-height: 1;
-}
-
-.brand-logo .salt { color: #0ED058; }
-.brand-logo .lux { color: #0097F6; }
-
-.brandbar .header-label {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.hero {
-  text-align: center;
-  padding: 68px 0 45px;
-}
-
-.eyebrow {
-  display: inline-block;
-  background: #A82460;
-  color: #FFFFFF;
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-size: 12px;
-  font-weight: 650;
-  margin-bottom: 24px;
-}
-
-h1 {
-  font-size: clamp(26px, 3.8vw, 42px);
-  line-height: 1.4;
-  letter-spacing: -1.6px;
-  font-weight: 750;
-  margin: 0;
-}
-
-.hero h1 .hero-highlight { color: #A82460; }
-
-.hero-subtitle {
-  font-size: clamp(15px, 2vw, 21px);
-  color: var(--muted);
-  margin: 13px 0 0;
-  line-height: 1.5;
-}
-
-.pills {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-}
-
-.pills span {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13px;
-  background: #FFFFFF;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #FFFFFFFA;
-  backdrop-filter: blur(12px);
-  padding: 15px 0;
-  border-block: 1px solid #F2E7EC;
-  margin-bottom: 50px;
-}
-
-nav a {
-  white-space: nowrap;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 9px 15px;
-  font-size: 12px;
-  text-decoration: none;
-  transition: background .2s, color .2s;
-}
-
-nav a:hover {
-  background: var(--dark);
-  color: #FFFFFF;
-}
-
-nav a[href="#prepare"] {
-  border-color: #D8A3BB;
-  color: #A82460;
-  font-weight: 650;
-}
-
-nav a[href="#prepare"]:hover { color: #FFFFFF; }
-
-section { margin-bottom: 64px; }
-.heading { margin-bottom: 24px; }
-
-.kicker {
-  font-size: 11px;
-  letter-spacing: 1.4px;
-  font-weight: 700;
-  color: var(--accent);
-  margin: 0 0 12px;
-}
-
-h2 {
-  font-size: 30px;
-  line-height: 1.3;
-  letter-spacing: -.6px;
-  font-weight: 650;
-  margin: 0 0 14px;
-}
-
-h3 {
-  font-size: 21px;
-  line-height: 1.4;
-  font-weight: 650;
-  margin: 12px 0;
-}
-
-p {
-  margin: 0 0 10px;
-  color: var(--muted);
-}
-
-.heading > p:last-child { font-size: 14px; }
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.card {
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 30px;
-}
-
-.soft { background: var(--soft); }
-
-.button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 22px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 600 13px Pretendard, 'Malgun Gothic', sans-serif;
-  text-decoration: none;
-  transition: background .2s;
-}
-
-.resource-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 0;
-  gap: 4px;
-}
-
-.resource-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: .6px;
-}
-
-.resource-card h3 { margin: 9px 0 8px; }
-
-.resource-card p {
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.resource-status {
-  display: inline-flex;
-  align-items: center;
-  margin-top: auto;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 10px 18px;
-  background: #FFFFFF;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.resource-help {
-  font-size: 13px;
-  margin: 18px 0 0;
-}
-
-.resource-help a { color: var(--accent); }
-
-.overview {
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 8px 30px;
-  margin: 0;
-}
-
-.overview > div {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  padding: 19px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.overview > div:last-child { border: 0; }
-
-dt {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-dd {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 550;
-}
-
-.prep-number {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: #A82460;
-  color: #FFFFFF;
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.prep-card h3 {
-  font-size: 22px;
-  margin: 10px 0 16px;
-}
-
-.prep-card p { font-size: 14px; }
-
-#prepare .prep-card.soft {
-  background: #FFF0F6;
-  border-color: #E8BBD0;
-}
-
-#prepare .prep-card.soft h3 { color: #A82460; }
-
-.prep-card ul {
-  margin: 12px 0 0;
-  padding-left: 19px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.prep-card li { margin: 5px 0; }
-
-.prep-note {
-  background: #681D42;
-  color: #FFFFFF;
-  border-radius: 18px;
-  padding: 24px 28px;
-  margin-top: 24px;
-}
-
-.prep-note strong {
-  color: #FFFFFF;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.prep-note p {
-  color: #FFE4F0;
-  font-size: 13px;
-  margin: 8px 0 0;
-}
-
-details {
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-
-summary {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto 20px;
-  gap: 16px;
-  align-items: center;
-  min-height: 72px;
-  padding: 20px 24px;
-  list-style: none;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-summary::-webkit-details-marker { display: none; }
-summary:hover { background: var(--soft); }
-
-summary b {
-  text-align: center;
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--muted);
-  transition: transform .2s;
-}
-
-details[open] summary b { transform: rotate(45deg); }
-
-.course-no {
-  font-size: 12px;
-  color: var(--accent);
-  font-weight: 750;
-}
-
-.course-title { font-size: 17px; }
-
-.course-time {
-  font-size: 12px;
-  color: var(--accent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.part-body {
-  background: var(--soft);
-  border-top: 1px solid var(--line);
-  padding: 22px 26px;
-}
-
-.part-body ul {
-  margin: 0;
-  padding-left: 20px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.part-body li {
-  margin: 7px 0;
-  line-height: 1.85;
-}
-
-.part-body li:first-child {
-  font-weight: 650;
-  color: var(--ink);
-}
-
-.part-result {
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
-  margin: 16px 0 0;
-}
-
-.fine {
-  font-size: 12px;
-  margin-top: 18px;
-}
-
-.facility-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.facility {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-  background: #FFFFFF;
-}
-
-.facility h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 17px;
-  margin: 0 0 16px;
-}
-
-.facility p {
-  font-size: 13px;
-  line-height: 1.85;
-  margin: 0;
-  color: var(--ink);
-}
-
-.facility:last-child { grid-column: 1 / -1; }
-
-.venue-split {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  overflow: hidden;
-}
-
-.venue-main,
-.venue-parking { padding: 36px; }
-
-.venue-main { background: #FFFFFF; }
-
-.floor-number {
-  font-size: 60px;
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -2px;
-  margin: 0 0 20px;
-  color: #A82460;
-}
-
-.venue-split h3 {
-  font-size: 21px;
-  margin: 0 0 14px;
-}
-
-.venue-main > p {
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.venue-map {
-  margin-top: 26px;
-  background: #FFFFFF;
-  font-size: 12px;
-}
-
-.venue-map:hover {
-  background: var(--soft);
-  border-color: var(--accent);
-}
-
-.venue-parking { background: #FFF4F8; }
-.venue-parking h3 { font-size: 20px; }
-.venue-parking > p { font-size: 14px; }
-
-.survey-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 28px;
-  background: #FFF0F6;
-  border: 1px solid #E8BBD0;
-  border-radius: 24px;
-  padding: 34px;
-  margin-bottom: 40px;
-}
-
-.survey-panel .kicker { color: var(--accent); }
-.survey-panel h2 { margin-bottom: 8px; }
-
-.survey-panel p {
-  font-size: 14px;
-  margin-bottom: 0;
-}
-
-.survey-link {
-  white-space: nowrap;
-}
-
-.link-pending,
-.link-pending:hover {
-  opacity: .85;
-  cursor: default;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  padding: 40px;
-  border-radius: 28px;
-  background: #681D42;
-  color: #FFFFFF;
-}
-
-footer h2 { color: #FFFFFF; }
-footer .kicker { color: #F5B7D2; }
-
-footer p {
-  color: #FFE4F0;
-  font-size: 14px;
-}
-
-.contacts {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.contacts a {
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  color: #FFFFFF;
-}
-
-.contacts a:hover { color: #F5B7D2; }
-
-.copyright {
-  text-align: center;
-  font-size: 11px;
-  margin: 22px 0 30px;
-}
-
-@media (max-width: 767px) {
-  .page, .brandbar { width: calc(100% - 32px); }
-  .brand-logo { font-size: 26px; }
-  .brandbar .header-label { font-size: 11px; }
-  .hero { padding: 42px 0 28px; }
-
-  h1 {
-    font-size: 27px;
-    letter-spacing: -.8px;
-    overflow-wrap: break-word;
-  }
-
-  h2 { font-size: 25px; }
-  .hero-subtitle { font-size: 16px; }
-  .pills span { font-size: 11px; }
-
-  nav {
-    justify-content: flex-start;
-    overflow-x: auto;
-    margin-bottom: 35px;
-  }
-
-  nav a { padding: 8px 14px; }
-
-  .grid,
-  .facility-grid,
-  .venue-split { grid-template-columns: 1fr; }
-
-  section { margin-bottom: 44px; }
-
-  .card,
-  .facility { padding: 24px; }
-
-  .prep-note { padding: 22px 24px; }
-
-  .resource-card { min-height: 0; }
-  .resource-status { margin-top: 8px; }
-  .overview { padding: 5px 22px; }
-  .overview > div { grid-template-columns: 85px 1fr; }
-  dd { font-size: 13px; }
-
-  summary {
-    grid-template-columns: 26px minmax(0, 1fr) 18px;
-    gap: 10px;
-    padding: 18px;
-  }
-
-  .course-title { font-size: 15px; }
-
-  .course-time {
-    grid-column: 2;
-    grid-row: 2;
-    font-size: 11px;
-  }
-
-  summary b {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .part-body { padding: 18px; }
-  .part-body ul { font-size: 13px; }
-  .facility:last-child { grid-column: auto; }
-
-  .venue-main,
-  .venue-parking { padding: 26px; }
-
-  .venue-split h3 { font-size: 19px; }
-  .floor-number { font-size: 48px; }
-
-  .survey-panel {
-    display: block;
-    padding: 26px;
-  }
-
-  .survey-link {
-    margin-top: 18px;
-    white-space: normal;
-  }
-
-  footer {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 28px 24px;
-    gap: 16px;
-  }
-}
-
-@media print {
-  nav { display: none; }
-
-  section {
-    break-inside: avoid;
-    margin-bottom: 26px;
-  }
-
-  details::details-content { display: block; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Codex 기반 나만의 AX 업무 환경 만들기 교육 운영 안내">
+  <title>Codex 기반 나만의 AX 업무 환경 만들기 | 솔트룩스 교육 운영 안내</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    :root {
+      --ink: #321d2c;
+      --muted: #6d5865;
+      --accent: #a82460;
+      --soft: #fff4f8;
+      --line: #ead9e2;
+      --dark: #681d42;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 400 15px/1.7 Pretendard, 'Malgun Gothic', sans-serif;
+      word-break: keep-all;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .page,
+    .brandbar {
+      width: min(1040px, calc(100% - 64px));
+      margin: auto;
+    }
+
+    .brandbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid #f2e7ec;
+    }
+
+    .brand-logo {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1.3px;
+      line-height: 1;
+    }
+
+    .brand-logo .salt { color: #0ed058; }
+    .brand-logo .lux { color: #0097f6; }
+
+    .header-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 68px 0 45px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 3.8vw, 42px);
+      line-height: 1.4;
+      letter-spacing: -1.6px;
+      font-weight: 750;
+    }
+
+    .hero-highlight { color: var(--accent); }
+
+    .hero-subtitle {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 21px);
+      line-height: 1.5;
+    }
+
+    .pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .pills span {
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 15px 0;
+      margin-bottom: 50px;
+      border-block: 1px solid #f2e7ec;
+      background: #fffffffa;
+      backdrop-filter: blur(12px);
+    }
+
+    nav a {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 12px;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    nav a[href="#prepare"] {
+      border-color: #d8a3bb;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    nav a[href="#prepare"]:hover { color: #fff; }
+
+    section { margin-bottom: 64px; }
+    .heading { margin-bottom: 24px; }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 30px;
+      line-height: 1.3;
+      letter-spacing: -.6px;
+      font-weight: 650;
+    }
+
+    h3 {
+      margin: 12px 0;
+      font-size: 21px;
+      line-height: 1.4;
+      font-weight: 650;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    .heading > p:last-child { font-size: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .soft { background: var(--soft); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .resource-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .6px;
+    }
+
+    .resource-card h3 { margin: 9px 0 8px; }
+
+    .resource-card p {
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .resource-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .resource-help {
+      margin: 18px 0 0;
+      font-size: 13px;
+    }
+
+    .resource-help a { color: var(--accent); }
+
+    .overview {
+      margin: 0;
+      padding: 8px 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .overview > div {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .overview > div:last-child { border: 0; }
+
+    dt {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 550;
+    }
+
+    .prep-number {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .prep-card h3 {
+      margin: 10px 0 16px;
+      font-size: 22px;
+    }
+
+    .prep-card p { font-size: 14px; }
+
+    .prep-card.soft {
+      background: #fff0f6;
+      border-color: #e8bbd0;
+    }
+
+    .prep-card.soft h3 { color: var(--accent); }
+
+    .prep-card ul {
+      margin: 12px 0 0;
+      padding-left: 19px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .prep-card li { margin: 5px 0; }
+
+    .prep-note {
+      margin-top: 24px;
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .prep-note strong {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .prep-note p {
+      margin: 8px 0 0;
+      color: #ffe4f0;
+      font-size: 13px;
+    }
+
+    details {
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    summary {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto 20px;
+      align-items: center;
+      gap: 16px;
+      min-height: 72px;
+      padding: 20px 24px;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: var(--soft); }
+
+    summary b {
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 400;
+      text-align: center;
+      transition: transform .2s;
+    }
+
+    details[open] summary b { transform: rotate(45deg); }
+
+    .course-no {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .course-title { font-size: 17px; }
+
+    .course-time {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .part-body {
+      padding: 22px 26px;
+      border-top: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .part-body ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .part-body li {
+      margin: 7px 0;
+      line-height: 1.85;
+    }
+
+    .part-body li:first-child {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .part-result {
+      margin: 16px 0 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .fine {
+      margin-top: 18px;
+      font-size: 12px;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .facility {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .facility h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      font-size: 17px;
+    }
+
+    .facility-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .facility p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .facility code {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #fbe7f0;
+      color: #8c164b;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .facility:last-child { grid-column: 1 / -1; }
+
+    .wifi-info {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: center;
+      gap: 5px 10px;
+      font-size: 13px;
+    }
+
+    .wifi-info code { justify-self: start; }
+    .wifi-alternative { margin-top: 20px; }
+
+    .wifi-alternative p {
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .venue-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .venue-main,
+    .venue-parking { padding: 36px; }
+
+    .floor-number {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 60px;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -2px;
+    }
+
+    .venue-split h3 {
+      margin: 0 0 14px;
+      font-size: 21px;
+    }
+
+    .venue-main > p {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .venue-map {
+      margin-top: 26px;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .venue-map:hover {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+
+    .venue-parking { background: var(--soft); }
+    .venue-parking h3 { font-size: 20px; }
+    .venue-parking > p { font-size: 14px; }
+    .parking-rates { margin: 24px 0 0; }
+
+    .parking-rates > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .parking-rates dt,
+    .parking-rates dd {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .parking-rates dd {
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .survey-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 40px;
+      padding: 34px;
+      border: 1px solid #e8bbd0;
+      border-radius: 24px;
+      background: #fff0f6;
+    }
+
+    .survey-panel h2 { margin-bottom: 8px; }
+
+    .survey-panel p {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .survey-link { white-space: nowrap; }
+
+    .link-pending {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      cursor: default;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 40px;
+      border-radius: 28px;
+      background: var(--dark);
+      color: #fff;
+    }
+
+    footer h2 { color: #fff; }
+    footer .kicker { color: #f5b7d2; }
+
+    footer p {
+      color: #ffe4f0;
+      font-size: 14px;
+    }
+
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contacts a {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contacts a:hover { color: #f5b7d2; }
+
+    .copyright {
+      margin: 22px 0 30px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 767px) {
+      .page,
+      .brandbar { width: calc(100% - 32px); }
+
+      .brand-logo { font-size: 26px; }
+      .header-label { font-size: 11px; }
+      .hero { padding: 42px 0 28px; }
+
+      h1 {
+        font-size: 27px;
+        letter-spacing: -.8px;
+        overflow-wrap: break-word;
+      }
+
+      h2 { font-size: 25px; }
+      .hero-subtitle { font-size: 16px; }
+      .pills span { font-size: 11px; }
+
+      nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-bottom: 35px;
+      }
+
+      nav a { padding: 8px 14px; }
+
+      .grid,
+      .facility-grid,
+      .venue-split { grid-template-columns: 1fr; }
+
+      section { margin-bottom: 44px; }
+
+      .card,
+      .facility { padding: 24px; }
+
+      .prep-note { padding: 22px 24px; }
+      .overview { padding: 5px 22px; }
+      .overview > div { grid-template-columns: 85px 1fr; }
+      dd { font-size: 13px; }
+
+      summary {
+        grid-template-columns: 26px minmax(0, 1fr) 18px;
+        gap: 10px;
+        padding: 18px;
+      }
+
+      .course-title { font-size: 15px; }
+
+      .course-time {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 11px;
+      }
+
+      summary b {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .part-body { padding: 18px; }
+      .part-body ul { font-size: 13px; }
+      .facility:last-child { grid-column: auto; }
+
+      .wifi-info {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 6px 8px;
+      }
+
+      .venue-main,
+      .venue-parking { padding: 26px; }
+
+      .venue-split h3 { font-size: 19px; }
+      .floor-number { font-size: 48px; }
+
+      .parking-rates dt,
+      .parking-rates dd { font-size: 13px; }
+
+      .survey-panel {
+        display: block;
+        padding: 26px;
+      }
+
+      .survey-link {
+        margin-top: 18px;
+        white-space: normal;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 28px 24px;
+      }
+    }
+
+    @media print {
+      nav { display: none; }
+
+      section {
+        break-inside: avoid;
+        margin-bottom: 26px;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="brandbar">
-  <div class="brand-logo" aria-label="솔트룩스"><span class="salt">Salt</span><span class="lux">lux</span></div>
-  <span class="header-label">수강생 교육 안내</span>
-</header>
-
-<main id="main" class="page">
-  <section class="hero">
-    <span class="eyebrow">Saltlux · 공개교육</span>
-    <h1>Codex 기반<br><span class="hero-highlight">나만의 AX 업무 환경 만들기</span></h1>
-    <p class="hero-subtitle">자료 정리부터 보고서 작성·업무 Skill 재사용까지</p>
-    <div class="pills">
-      <span>2026년 12월 17일 (목)</span>
-      <span>13:00–17:00 · 총 4시간</span>
-      <span>향군타워 9층 · 솔트룩스 교육장</span>
+  <header class="brandbar">
+    <div class="brand-logo" aria-label="솔트룩스">
+      <span class="salt">Salt</span><span class="lux">lux</span>
     </div>
-  </section>
+    <span class="header-label">수강생 교육 안내</span>
+  </header>
 
-  <nav aria-label="교육 안내 목차">
-    <a href="#resources">교육자료</a>
-    <a href="#overview">교육개요</a>
-    <a href="#prepare">준비사항</a>
-    <a href="#curriculum">커리큘럼</a>
-    <a href="#venue">교육장 이용</a>
-    <a href="#location">오시는 길</a>
-    <a href="#survey">만족도 조사</a>
-    <a href="#contact">문의</a>
-  </nav>
-
-  <section id="resources">
-    <div class="heading">
-      <p class="kicker">CLASS RESOURCES</p>
-      <h2>교육자료</h2>
-      <p>강의와 실습에 사용할 자료는 추후 이곳에서 안내해 드립니다.</p>
-    </div>
-    <article class="card soft resource-card">
-      <span class="resource-label">교육자료</span>
-      <h3>강사님 교육자료</h3>
-      <p>강의자료와 실습파일은 준비되는 대로 연결할 예정입니다.</p>
-      <span class="resource-status">교육자료 안내 예정 · 추후 연결</span>
-    </article>
-    <p class="resource-help">자료 안내에 관해 궁금한 점은 <a href="mailto:edu@saltlux.com">edu@saltlux.com</a>으로 문의해 주세요.</p>
-  </section>
-
-  <section id="overview">
-    <div class="heading">
-      <p class="kicker">01 · OVERVIEW</p>
-      <h2>교육개요</h2>
-    </div>
-    <dl class="overview">
-      <div><dt>교육 일정</dt><dd>2026년 12월 17일 (목)<br>13:00–17:00 · 총 4시간</dd></div>
-      <div><dt>교육 유형</dt><dd>공개교육 · 오프라인 실습</dd></div>
-      <div><dt>강사</dt><dd>강보경 강사 · 콥스랩 선임연구원</dd></div>
-      <div><dt>교육 장소</dt><dd>향군타워 9층 · 솔트룩스 본사 대강의장<br>서울 송파구 올림픽로35길 123</dd></div>
-      <div><dt>활용 도구</dt><dd>OpenAI Codex 앱 · AGENTS.md · Skills</dd></div>
-    </dl>
-  </section>
-
-  <section id="prepare">
-    <div class="heading">
-      <p class="kicker">02 · BEFORE CLASS</p>
-      <h2>교육 전 준비사항</h2>
-      <p>실습에 앞서 아래 항목을 확인해 주세요.</p>
-    </div>
-    <div class="grid">
-      <article class="card prep-card">
-        <span class="prep-number">01</span>
-        <h3>개인 노트북과 충전기</h3>
-        <p>실습은 개인 노트북으로 진행합니다. 충전기도 함께 지참해 주세요.</p>
-      </article>
-      <article class="card soft prep-card">
-        <span class="prep-number">02</span>
-        <h3>ChatGPT 유료 플랜</h3>
-        <p>개인 유료 플랜 가입과 결제를 교육 전에 마쳐 주세요.</p>
-        <ul>
-          <li>Codex 앱 설치·실행 및 로그인 확인</li>
-          <li>실습 작업 폴더 접근 권한 확인</li>
-          <li>ChatGPT/Codex 계정 사용 가능 여부와 잔여 사용량 확인</li>
-        </ul>
-      </article>
-    </div>
-    <div class="prep-note">
-      <strong>실습 계정은 별도로 제공되지 않습니다.</strong>
-      <p>개인 ChatGPT 유료 플랜을 미리 준비해 주세요. 구독료는 교육비에 포함되지 않습니다.</p>
-    </div>
-    <p class="fine">※ 코딩 경험은 필요하지 않습니다. AI 챗봇을 업무에 기본적으로 사용해 본 비개발 실무자를 위한 교육입니다.</p>
-  </section>
-
-  <section id="curriculum">
-    <div class="heading">
-      <p class="kicker">03 · CURRICULUM</p>
-      <h2>교육 커리큘럼</h2>
-      <p>총 4시간 · 작업 환경 구성 → 자료 정리 → 주간보고 작성 → Skill 저장</p>
-    </div>
-
-    <details class="course-part">
-      <summary>
-        <span class="course-no">01</span>
-        <span class="course-title">내 업무에 맞는 작업 환경 만들기</span>
-        <span class="course-time">설명 + 실습 · 1시간</span>
-        <b aria-hidden="true">+</b>
-      </summary>
-      <div class="part-body">
-        <ul>
-          <li>주간보고의 입력·처리·완성 기준 정하기</li>
-          <li>Codex에서 실습 폴더와 제공 자료 확인</li>
-          <li>원본·작업·결과·참고 폴더로 자료 구분</li>
-          <li>AGENTS.md에 원본 보존·저장·확인 기준 작성</li>
-        </ul>
-        <p class="part-result">결과물 · 업무 폴더와 개인 업무지침</p>
+  <main id="main" class="page">
+    <section class="hero">
+      <span class="eyebrow">Saltlux · 공개교육</span>
+      <h1>Codex 기반<br><span class="hero-highlight">나만의 AX 업무 환경 만들기</span></h1>
+      <p class="hero-subtitle">자료 정리부터 보고서 작성·업무 Skill 재사용까지</p>
+      <div class="pills">
+        <span>2026년 12월 17일 (목)</span>
+        <span>13:00–17:00 · 총 4시간</span>
+        <span>향군타워 9층 · 솔트룩스 교육장</span>
       </div>
-    </details>
+    </section>
 
-    <details class="course-part">
-      <summary>
-        <span class="course-no">02</span>
-        <span class="course-title">샘플로 기준을 확인하고 자료 정리하기</span>
-        <span class="course-time">실습 · 1시간</span>
-        <b aria-hidden="true">+</b>
-      </summary>
-      <div class="part-body">
-        <ul>
-          <li>업무 CSV의 누락·중복·표기 불일치 확인</li>
-          <li>일부 샘플을 먼저 정리하고 변경 전후 비교</li>
-          <li>처리 계획을 검토한 뒤 전체 자료 정리</li>
-          <li>행 수·업무 건수·합계를 대조하고 오류 수정</li>
-        </ul>
-        <p class="part-result">결과물 · 정리한 CSV와 변경·검증 기록</p>
+    <nav aria-label="교육 안내 목차">
+      <a href="#resources">교육자료</a>
+      <a href="#overview">교육개요</a>
+      <a href="#prepare">준비사항</a>
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#venue">교육장 이용</a>
+      <a href="#location">오시는 길</a>
+      <a href="#survey">만족도 조사</a>
+      <a href="#contact">문의</a>
+    </nav>
+
+    <section id="resources">
+      <div class="heading">
+        <p class="kicker">CLASS RESOURCES</p>
+        <h2>교육자료</h2>
+        <p>강의와 실습에 사용할 자료는 추후 이곳에서 안내해 드립니다.</p>
       </div>
-    </details>
+      <article class="card soft resource-card">
+        <span class="resource-label">교육자료</span>
+        <h3>강사님 교육자료</h3>
+        <p>강의자료와 실습파일은 준비되는 대로 연결할 예정입니다.</p>
+        <span class="resource-status">교육자료 안내 예정 · 추후 연결</span>
+      </article>
+      <p class="resource-help">
+        자료 안내에 관해 궁금한 점은
+        <a href="mailto:edu@saltlux.com">edu@saltlux.com</a>으로 문의해 주세요.
+      </p>
+    </section>
 
-    <details class="course-part">
-      <summary>
-        <span class="course-no">03</span>
-        <span class="course-title">내 기준으로 주간보고 완성하기</span>
-        <span class="course-time">실습 · 1시간</span>
-        <b aria-hidden="true">+</b>
-      </summary>
-      <div class="part-body">
-        <ul>
-          <li>CSV와 업무 메모에서 보고 항목·근거 추출</li>
-          <li>진행 현황·주요 이슈·다음 주 계획 작성</li>
-          <li>핵심 수치를 원본 집계와 대조</li>
-          <li>근거 없는 해석과 누락을 수정한 뒤 양식 저장</li>
-        </ul>
-        <p class="part-result">결과물 · 주간보고서와 검토 체크리스트</p>
+    <section id="overview">
+      <div class="heading">
+        <p class="kicker">01 · OVERVIEW</p>
+        <h2>교육개요</h2>
       </div>
-    </details>
+      <dl class="overview">
+        <div>
+          <dt>교육 일정</dt>
+          <dd>2026년 12월 17일 (목)<br>13:00–17:00 · 총 4시간</dd>
+        </div>
+        <div>
+          <dt>교육 유형</dt>
+          <dd>공개교육 · 오프라인 실습</dd>
+        </div>
+        <div>
+          <dt>강사</dt>
+          <dd>강보경 강사 · 콥스랩 선임연구원</dd>
+        </div>
+        <div>
+          <dt>교육 장소</dt>
+          <dd>향군타워 9층 · 솔트룩스 본사 대강의장<br>서울 송파구 올림픽로35길 123</dd>
+        </div>
+        <div>
+          <dt>활용 도구</dt>
+          <dd>OpenAI Codex 앱 · AGENTS.md · Skills</dd>
+        </div>
+      </dl>
+    </section>
 
-    <details class="course-part">
-      <summary>
-        <span class="course-no">04</span>
-        <span class="course-title">다음 주에도 쓰는 업무 Skill 만들기</span>
-        <span class="course-time">실습 · 1시간</span>
-        <b aria-hidden="true">+</b>
-      </summary>
-      <div class="part-body">
-        <ul>
-          <li>입력·처리 순서·출력·검증 기준 정리</li>
-          <li>Skill Creator로 보고 절차·양식·예시 저장</li>
-          <li>2주차 자료에 Skill을 지정해 재실행</li>
-          <li>수치·양식·저장 위치를 확인하며 Skill 보완</li>
-        </ul>
-        <p class="part-result">결과물 · 새 자료로 검증한 주간보고 Skill</p>
+    <section id="prepare">
+      <div class="heading">
+        <p class="kicker">02 · BEFORE CLASS</p>
+        <h2>교육 전 준비사항</h2>
+        <p>실습에 앞서 아래 항목을 확인해 주세요.</p>
       </div>
-    </details>
-    <p class="fine">※ 세부 진행 순서와 휴식 시간은 현장 운영 상황에 따라 조정될 수 있습니다.</p>
-  </section>
-
-  <section id="venue">
-    <div class="heading">
-      <p class="kicker">04 · FACILITIES</p>
-      <h2>교육장 이용 안내</h2>
-      <p>현장에서 도움이 필요하시면 운영매니저에게 말씀해 주세요.</p>
-    </div>
-    <div class="facility-grid">
-      <article class="facility">
-        <h3>Wi-Fi 연결</h3>
-        <p>접속 정보는 교육 당일 현장에서 안내해 드립니다.</p>
-      </article>
-      <article class="facility">
-        <h3>정수기 · 쓰레기통</h3>
-        <p>정수기는 교육장 기준 우측 냉장고 옆에 있습니다. 쓰레기통은 정수기 아래 또는 남자 화장실 방향에 있습니다.</p>
-      </article>
-      <article class="facility">
-        <h3>화장실</h3>
-        <p>교육장 기준 우측은 여자 화장실, 좌측은 남자 화장실입니다.</p>
-      </article>
-      <article class="facility">
-        <h3>흡연 안내</h3>
-        <p>건물 밖 지정된 외부 흡연구역을 이용해 주세요.</p>
-      </article>
-      <article class="facility">
-        <h3>사내카페 해다미</h3>
-        <p>해다미는 솔트룩스 임직원용 시설로, 교육 참가자는 이용이 어렵습니다.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="location">
-    <div class="heading">
-      <p class="kicker">05 · LOCATION</p>
-      <h2>솔트룩스 교육장에서 만나요</h2>
-    </div>
-    <div class="venue-split">
-      <div class="venue-main">
-        <div class="floor-number">9F</div>
-        <h3>향군타워 9층 · 솔트룩스 본사 대강의장</h3>
-        <p>서울 송파구 올림픽로35길 123 · 잠실역 인근</p>
-        <a class="button venue-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C35%EA%B8%B8%20123" rel="noopener noreferrer" target="_blank">네이버 지도에서 위치 보기 ↗</a>
+      <div class="grid">
+        <article class="card prep-card">
+          <span class="prep-number">01</span>
+          <h3>개인 노트북과 충전기</h3>
+          <p>실습은 개인 노트북으로 진행합니다. 충전기도 함께 지참해 주세요.</p>
+        </article>
+        <article class="card soft prep-card">
+          <span class="prep-number">02</span>
+          <h3>ChatGPT 유료 플랜</h3>
+          <p>개인 유료 플랜 가입과 결제를 교육 전에 마쳐 주세요.</p>
+          <ul>
+            <li>Codex 앱 설치·실행 및 로그인 확인</li>
+            <li>실습 작업 폴더 접근 권한 확인</li>
+            <li>ChatGPT/Codex 계정 사용 가능 여부와 잔여 사용량 확인</li>
+          </ul>
+        </article>
       </div>
-      <aside class="venue-parking">
-        <h3>대중교통 이용을 권장합니다</h3>
-        <p>별도의 주차비는 지원되지 않습니다.</p>
-        <p>개인 차량 이용 시 주차 가능 여부와 요금은 현장에서 확인해 주세요.</p>
-      </aside>
-    </div>
-  </section>
+      <div class="prep-note">
+        <strong>실습 계정은 별도로 제공되지 않습니다.</strong>
+        <p>개인 ChatGPT 유료 플랜을 미리 준비해 주세요. 구독료는 교육비에 포함되지 않습니다.</p>
+      </div>
+      <p class="fine">※ 코딩 경험은 필요하지 않습니다. AI 챗봇을 업무에 기본적으로 사용해 본 비개발 실무자를 위한 교육입니다.</p>
+    </section>
 
-  <section id="survey" class="survey-panel">
-    <div>
-      <p class="kicker">SURVEY</p>
-      <h2>교육 만족도 조사</h2>
-      <p>더 나은 교육을 위해 소중한 의견을 남겨 주세요.</p>
-    </div>
-    <span class="button survey-link link-pending" role="status">만족도 조사 링크 안내 예정</span>
-  </section>
+    <section id="curriculum">
+      <div class="heading">
+        <p class="kicker">03 · CURRICULUM</p>
+        <h2>교육 커리큘럼</h2>
+        <p>총 4시간 · 작업 환경 구성 → 자료 정리 → 주간보고 작성 → Skill 저장</p>
+      </div>
 
-  <footer id="contact">
-    <div>
-      <p class="kicker">CONTACT</p>
-      <h2>교육 관련 문의</h2>
-      <p>솔트룩스 교육 운영사무국</p>
-    </div>
-    <div class="contacts">
-      <a href="mailto:edu@saltlux.com">edu@saltlux.com ↗</a>
-      <a href="tel:01089085505">010-8908-5505 ↗</a>
-    </div>
-  </footer>
-  <p class="copyright">Saltlux · 교육 운영 안내</p>
-</main>
+      <details class="course-part">
+        <summary>
+          <span class="course-no">01</span>
+          <span class="course-title">내 업무에 맞는 작업 환경 만들기</span>
+          <span class="course-time">설명 + 실습 · 1시간</span>
+          <b aria-hidden="true">+</b>
+        </summary>
+        <div class="part-body">
+          <ul>
+            <li>주간보고의 입력·처리·완성 기준 정하기</li>
+            <li>Codex에서 실습 폴더와 제공 자료 확인</li>
+            <li>원본·작업·결과·참고 폴더로 자료 구분</li>
+            <li>AGENTS.md에 원본 보존·저장·확인 기준 작성</li>
+          </ul>
+          <p class="part-result">결과물 · 업무 폴더와 개인 업무지침</p>
+        </div>
+      </details>
+
+      <details class="course-part">
+        <summary>
+          <span class="course-no">02</span>
+          <span class="course-title">샘플로 기준을 확인하고 자료 정리하기</span>
+          <span class="course-time">실습 · 1시간</span>
+          <b aria-hidden="true">+</b>
+        </summary>
+        <div class="part-body">
+          <ul>
+            <li>업무 CSV의 누락·중복·표기 불일치 확인</li>
+            <li>일부 샘플을 먼저 정리하고 변경 전후 비교</li>
+            <li>처리 계획을 검토한 뒤 전체 자료 정리</li>
+            <li>행 수·업무 건수·합계를 대조하고 오류 수정</li>
+          </ul>
+          <p class="part-result">결과물 · 정리한 CSV와 변경·검증 기록</p>
+        </div>
+      </details>
+
+      <details class="course-part">
+        <summary>
+          <span class="course-no">03</span>
+          <span class="course-title">내 기준으로 주간보고 완성하기</span>
+          <span class="course-time">실습 · 1시간</span>
+          <b aria-hidden="true">+</b>
+        </summary>
+        <div class="part-body">
+          <ul>
+            <li>CSV와 업무 메모에서 보고 항목·근거 추출</li>
+            <li>진행 현황·주요 이슈·다음 주 계획 작성</li>
+            <li>핵심 수치를 원본 집계와 대조</li>
+            <li>근거 없는 해석과 누락을 수정한 뒤 양식 저장</li>
+          </ul>
+          <p class="part-result">결과물 · 주간보고서와 검토 체크리스트</p>
+        </div>
+      </details>
+
+      <details class="course-part">
+        <summary>
+          <span class="course-no">04</span>
+          <span class="course-title">다음 주에도 쓰는 업무 Skill 만들기</span>
+          <span class="course-time">실습 · 1시간</span>
+          <b aria-hidden="true">+</b>
+        </summary>
+        <div class="part-body">
+          <ul>
+            <li>입력·처리 순서·출력·검증 기준 정리</li>
+            <li>Skill Creator로 보고 절차·양식·예시 저장</li>
+            <li>2주차 자료에 Skill을 지정해 재실행</li>
+            <li>수치·양식·저장 위치를 확인하며 Skill 보완</li>
+          </ul>
+          <p class="part-result">결과물 · 새 자료로 검증한 주간보고 Skill</p>
+        </div>
+      </details>
+      <p class="fine">※ 세부 진행 순서와 휴식 시간은 현장 운영 상황에 따라 조정될 수 있습니다.</p>
+    </section>
+
+    <section id="venue">
+      <div class="heading">
+        <p class="kicker">04 · FACILITIES</p>
+        <h2>교육장 이용 안내</h2>
+        <p>수업 중 도움이 필요하시면 현장 운영매니저에게 말씀해 주세요.</p>
+      </div>
+      <div class="facility-grid">
+        <article class="facility">
+          <h3><span class="facility-icon" aria-hidden="true">📶</span>Wi-Fi 연결</h3>
+          <div class="wifi-info">
+            <span>SSID</span><code>Saltlux_Guest</code>
+            <span>비밀번호</span><code>guest123!@#</code>
+          </div>
+          <div class="wifi-alternative">
+            <p>Saltlux_Guest 연결이 원활하지 않으면 아래 Wi-Fi로 접속해 주세요.</p>
+            <div class="wifi-info">
+              <span>SSID</span><code>Saltlux</code>
+              <span>비밀번호</span><code>saltlux123!@</code>
+            </div>
+          </div>
+        </article>
+
+        <article class="facility">
+          <h3><span class="facility-icon" aria-hidden="true">🚰</span>정수기 · 쓰레기통</h3>
+          <p>정수기는 교육장 기준 우측 냉장고 옆에 있습니다.<br>
+          쓰레기통은 정수기 아래 또는 남자 화장실 방향을 이용해 주세요.</p>
+        </article>
+
+        <article class="facility">
+          <h3><span class="facility-icon" aria-hidden="true">🚻</span>화장실</h3>
+          <p>교육장 기준 우측은 여자 화장실, 좌측은 남자 화장실입니다.</p>
+        </article>
+
+        <article class="facility">
+          <h3><span class="facility-icon" aria-hidden="true">🚭</span>흡연 안내</h3>
+          <p>건물 밖 지정된 외부 흡연구역을 이용해 주세요.</p>
+        </article>
+
+        <article class="facility">
+          <h3><span class="facility-icon" aria-hidden="true">☕</span>사내카페 해다미</h3>
+          <p>해다미는 솔트룩스 임직원을 위한 사내 복지시설입니다. 외부 방문객용 결제 시스템이 없어 교육 참가자의 이용이 어려운 점 양해 부탁드립니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="heading">
+        <p class="kicker">05 · LOCATION</p>
+        <h2>솔트룩스 교육장에서 만나요</h2>
+      </div>
+      <div class="venue-split">
+        <div class="venue-main">
+          <div class="floor-number">9F</div>
+          <h3>향군타워 9층 · 솔트룩스 교육장</h3>
+          <p>서울 송파구 올림픽로35길 123</p>
+          <a
+            class="button venue-map"
+            href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C35%EA%B8%B8%20123"
+            target="_blank"
+            rel="noopener noreferrer"
+          >네이버 지도에서 위치 보기 ↗</a>
+        </div>
+        <aside class="venue-parking">
+          <h3>대중교통 이용을 권장합니다</h3>
+          <p>별도의 주차비는 지원되지 않습니다.</p>
+          <dl class="parking-rates">
+            <div><dt>개인 주차요금</dt><dd>10분당 1,000원</dd></div>
+            <div><dt>1일 최대</dt><dd>48,000원</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="survey" class="survey-panel">
+      <div>
+        <p class="kicker">SURVEY</p>
+        <h2>교육 만족도 조사</h2>
+        <p>더 나은 교육을 위해 소중한 의견을 남겨 주세요.</p>
+      </div>
+      <span class="button survey-link link-pending" role="status">만족도 조사 링크 안내 예정</span>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <p class="kicker">CONTACT</p>
+        <h2>교육 관련 문의</h2>
+        <p>솔트룩스 교육 운영사무국</p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:edu@saltlux.com">edu@saltlux.com ↗</a>
+        <a href="tel:01089085505">010-8908-5505 ↗</a>
+      </div>
+    </footer>
+
+    <p class="copyright">Saltlux · 교육 운영 안내</p>
+  </main>
 </body>
 </html>
